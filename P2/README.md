@@ -69,16 +69,7 @@ ip link set eth1 up
 
 **Step 5: Test**
 
-From host_tamehri-1: `ping 192.168.100.2`. If it replies, your VXLAN works.
-
-**If it doesn't work**
-- Check that the underlay ping works (Step 1).
-- Run `ip -d link show vxlan10` to confirm the VNI and IPs are right.
-- Run `bridge fdb show dev vxlan10` to see the learned MACs.
-- Run `tcpdump -i eth0 udp port 4789` on a router while pinging, and you should see the VXLAN packets.
-- If small pings work but larger transfers fail, it's an MTU issue, since VXLAN adds 50 bytes. Lower the hosts' MTU with `ip link set eth1 mtu 1400`.
-
-Once this works, you can move on to multicast mode by replacing `remote ...` with `group 239.1.1.1`.
+From host_tamehri-1: `ping 30.1.1.2`. If it replies, your VXLAN works.
 
 # Dynamic Multicast
 
@@ -148,4 +139,4 @@ ip link set eth1 up
 
 **Step 5: Test**
 
-From host_tamehri-1: `ping 192.168.100.2`
+From host_tamehri-1: `ping 30.1.1.2`
